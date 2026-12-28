@@ -23,6 +23,7 @@ plugins: [jekyll-paginate]
 
 # Prevent build metadata files from being copied into _site.
 exclude:
+  - CLAUDE.md
   - package.json
   - package-lock.json
   - vendor/
