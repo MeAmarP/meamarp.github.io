@@ -1,4 +1,4 @@
-]633;E;cat <<'EOF'\x0a---\x0alayout: post\x0atitle: "AI Attack Surface: 6 Layers of LLM Application Security"\x0adescription: "A map of where an LLM app can be attacked, using a small airline support bot as the example."\x0aauthor: "Amar P"\x0acategories: journal\x0atags: [ai-security, llm-series]\x0a---\x0a\x0aEOF\x0a;cccb7399-6d8d-4b05-bb6e-374268f3ff9e]633;C---
+---
 layout: post
 title: "AI Attack Surface: 6 Layers of LLM Application Security"
 description: "A map of where an LLM app can be attacked, using a small airline support bot as the example."
