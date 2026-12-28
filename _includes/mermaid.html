@@ -10,6 +10,8 @@
     theme: "base",
     fontFamily: "Manrope, Helvetica, Arial, sans-serif",
     flowchart: { nodeSpacing: 40, rankSpacing: 36, padding: 10, wrappingWidth: 320 },
+    // Mermaid's defaults for actor and note text are smaller than the rest.
+    sequence: { actorFontSize: 16, noteFontSize: 16, messageFontSize: 16 },
     themeVariables: {
       darkMode: true,
       background: "#08081a",
@@ -70,6 +72,14 @@
     });
   }
 
+  // Never shrink a diagram so far that its text is unreadable. On narrow
+  // screens it scrolls sideways instead.
+  function keepTextReadable() {
+    document.querySelectorAll(".mermaid > svg").forEach((svg) => {
+      svg.style.minWidth = `${svg.viewBox.baseVal.width * 0.8}px`;
+    });
+  }
+
   async function renderDiagrams() {
     document.querySelectorAll("code.language-mermaid").forEach((code) => {
       const div = document.createElement("div");
@@ -80,6 +90,7 @@
     // Wait for the web font so labels are measured at their real width.
     await document.fonts.ready;
     await mermaid.run();
+    keepTextReadable();
     await sketchSequenceDiagrams();
   }
 
