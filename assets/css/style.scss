@@ -715,3 +715,17 @@ pre {
 	color: inherit;
 	font-size: inherit;
 }
+
+/* Wide diagrams may use more than the text column, so they are shrunk less. */
+.post .mermaid {
+	position: relative;
+	left: 50%;
+	transform: translateX(-50%);
+	width: min(1100px, 100vw - 48px);
+	overflow-x: auto;
+}
+
+.post .mermaid > svg {
+	display: block;
+	margin: 0 auto;
+}
