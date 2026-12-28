@@ -41,7 +41,7 @@ Meet **FlyBot**, the support assistant for Pushpak Airlines (a made-up airline).
 - a knowledge base of help articles and route pages, *including passenger reviews*
 - three tools: `search_kb`, `lookup_booking` and `send_email`
 
-The code is under 200 lines, no framework.
+The code is in [ai-application-security-labs](https://github.com/MeAmarP/ai-application-security-labs/tree/main/agent), under 200 lines, no framework.
 
 Here's FlyBot, grouped into the six layers an attacker can go after:
 
