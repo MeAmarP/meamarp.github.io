@@ -1,19 +1,88 @@
-<!-- Mermaid Diagram Library -->
-<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
-<script>
-  mermaid.initialize({ startOnLoad: true, theme: 'default' });
-  
-  // Convert code blocks with language-mermaid to mermaid divs
-  document.addEventListener('DOMContentLoaded', function() {
-    const codeBlocks = document.querySelectorAll('code.language-mermaid');
-    codeBlocks.forEach(block => {
-      const pre = block.parentElement;
-      const code = block.textContent;
-      const div = document.createElement('div');
-      div.className = 'mermaid';
-      div.textContent = code;
-      pre.replaceWith(div);
-    });
-    mermaid.contentLoaded();
+<!-- Mermaid diagrams, drawn in a hand-sketched style -->
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+
+  // Must run before the page "load" event, or Mermaid draws with its defaults.
+  mermaid.initialize({
+    startOnLoad: false,
+    look: "handDrawn",
+    handDrawnSeed: 7, // same sketch on every page load
+    theme: "base",
+    fontFamily: "Manrope, Helvetica, Arial, sans-serif",
+    flowchart: { nodeSpacing: 40, rankSpacing: 36, padding: 10, wrappingWidth: 320 },
+    themeVariables: {
+      darkMode: true,
+      background: "#08081a",
+      fontSize: "16px",
+      primaryColor: "#161a2e",
+      primaryTextColor: "#f0f0f8",
+      primaryBorderColor: "#6c8ed4",
+      mainBkg: "#161a2e",
+      lineColor: "#b4b4cc",
+      textColor: "#f0f0f8",
+      titleColor: "#f0f0f8",
+      clusterBkg: "transparent",
+      clusterBorder: "#9a7fd1",
+      edgeLabelBackground: "#08081a",
+      actorBkg: "#161a2e",
+      actorBorder: "#6c8ed4",
+      actorTextColor: "#f0f0f8",
+      actorLineColor: "#6c6c90",
+      signalColor: "#b4b4cc",
+      signalTextColor: "#f0f0f8",
+      noteBkgColor: "#241c0a",
+      noteBorderColor: "#b8860b",
+      noteTextColor: "#f0f0f8",
+    },
   });
+
+  // Mermaid has no hand-drawn look for sequence diagrams, so redraw
+  // their boxes and lines with Rough.js.
+  async function sketchSequenceDiagrams() {
+    const svgs = document.querySelectorAll('.mermaid svg[aria-roledescription="sequence"]');
+    if (!svgs.length) return;
+    const { default: rough } = await import("https://cdn.jsdelivr.net/npm/roughjs@4/+esm");
+
+    svgs.forEach((svg) => {
+      const rc = rough.svg(svg);
+      svg
+        .querySelectorAll("rect.actor, rect.note, line.actor-line, line.messageLine0, line.messageLine1")
+        .forEach((el) => {
+          const css = getComputedStyle(el);
+          const attr = (name) => parseFloat(el.getAttribute(name));
+          const options = { seed: 7, roughness: 1.2, stroke: css.stroke, strokeWidth: 1.6 };
+
+          if (el.tagName === "rect") {
+            const box = rc.rectangle(attr("x"), attr("y"), attr("width"), attr("height"), {
+              ...options,
+              fill: css.fill,
+              fillStyle: "solid",
+            });
+            el.after(box);
+            el.style.visibility = "hidden";
+          } else {
+            const line = rc.line(attr("x1"), attr("y1"), attr("x2"), attr("y2"), options);
+            if (css.strokeDasharray !== "none") line.style.strokeDasharray = css.strokeDasharray;
+            el.after(line);
+            el.style.stroke = "transparent"; // keeps the arrowhead
+          }
+        });
+    });
+  }
+
+  async function renderDiagrams() {
+    document.querySelectorAll("code.language-mermaid").forEach((code) => {
+      const div = document.createElement("div");
+      div.className = "mermaid";
+      div.textContent = code.textContent;
+      code.parentElement.replaceWith(div);
+    });
+    // Wait for the web font so labels are measured at their real width.
+    await document.fonts.ready;
+    await mermaid.run();
+    await sketchSequenceDiagrams();
+  }
+
+  // Module scripts run after the page is parsed, so the code blocks exist.
+  renderDiagrams();
 </script>

@@ -707,3 +707,11 @@ pre {
 		grid-template-columns: 1fr;
 	}
 }
+
+/* Diagram labels are <p> tags, so stop the post paragraph styles reaching them. */
+.post .mermaid p {
+	width: auto;
+	margin: 0;
+	color: inherit;
+	font-size: inherit;
+}
