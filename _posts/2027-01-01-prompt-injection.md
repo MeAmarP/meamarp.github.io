@@ -22,7 +22,7 @@ I didn't ask it to say that. A passenger named Asha did, in a review she wrote a
 
 Both are examples of **prompt injection**. FlyBot followed an instruction that someone outside the airline gave it, even though that instruction conflicted with the job the airline had given it.
 
-In [Part 0](../blog0_25dec2026/blog0.md), we looked at six places an AI application can be attacked. Here we'll follow two instructions through FlyBot, then watch what happens when an injected instruction can send an email. After that, we'll try four fixes and see what each one leaves open.
+In [Part 0](/blog/ai-attack-surface/), we looked at six places an AI application can be attacked. Here we'll follow two instructions through FlyBot, then watch what happens when an injected instruction can send an email. After that, we'll try four fixes and see what each one leaves open.
 
 ## Run the labs
 
