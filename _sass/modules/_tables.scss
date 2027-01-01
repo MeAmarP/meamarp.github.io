@@ -19,11 +19,7 @@ table {
 tr {
 
 	&:nth-child(even) {
-		background-color: lighten($grey, 30%);
-
-		@media (prefers-color-scheme: dark) {
-			background-color: lighten(black, 10%);
-		}
+		background-color: lighten(black, 10%);
 	}
 }
 
@@ -34,8 +30,8 @@ th {
 }
 
 th {
-	background-color: $primary-color;
-	color: white;
+	background-color: lighten(black, 16%);
+	color: $primary-color;
 
 	&:last-child {
 		border-right: 0;
