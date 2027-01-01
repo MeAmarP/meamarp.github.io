@@ -1,4 +1,11 @@
-# AI Application Security, Part 1: Prompt Injection
+---
+layout: post
+title: "Prompt Injection: Attacks and Fixes for an LLM App"
+description: "How a passenger's message and a stranger's review can take over a small airline support bot, and what each fix leaves open."
+author: "Amar P"
+categories: journal
+tags: [ai-security, llm-series]
+---
 
 > "Security is a process, not a product."
 > — Bruce Schneier
